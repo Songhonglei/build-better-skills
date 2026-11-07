@@ -125,7 +125,7 @@ EOF
       echo "⚠️  网络探测失败（无法访问 api.github.com），跳过预检直接 push 尝试"
       ;;
     *)
-      echo "⚠️  HTTP $http_code（继续尝试 push）"
+      echo "⚠️  HTTP ${http_code}（继续尝试 push）"
       ;;
   esac
 else
