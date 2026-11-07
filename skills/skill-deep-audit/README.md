@@ -128,11 +128,23 @@ suite — open-source skills that help you build better skills, end-to-end:
 
 | Stage | Skill | Status |
 |-------|-------|--------|
-| Creation | `skill-creator` | 🚧 Not yet released |
-| **Audit** | **`glic-check`** | ✅ **v1.0.x** |
-| **Audit** | **`skill-deep-audit`** | ✅ **v1.1.0** |
-| Testing | `skill-regression` | 🚧 Not yet released |
-| Sediment | `skill-sediment` | 🚧 Not yet released |
+| Creation | [`skill-creator`](https://github.com/anthropics/skills) (upstream) | ✅ Available |
+| Creation | [`skill-build-wizard`](../skill-build-wizard/) | ✅ Released |
+| Install | [`skill-hub-united`](../skill-hub-united/) | ✅ Released |
+| Install | [`skill-hub-query`](../skill-hub-query/) | ✅ Released |
+| Audit | [`glic-check`](../glic-check/) | ✅ Released |
+| **Audit** | **[`skill-deep-audit`](../skill-deep-audit/)** | ✅ **Released** |
+| Audit | [`skill-release-audit`](../skill-release-audit/) | ✅ Released |
+| Release | [`skill-sign`](../skill-sign/) | ✅ Released |
+| Release | [`skill-release-plus`](../skill-release-plus/) | ✅ Released |
+| Documentation | [`skill-introduction`](../skill-introduction/) | ✅ Released |
+| Testing | [`skill-regression`](../skill-regression/) | ✅ Released |
+| Sediment | [`skill-sediment`](../skill-sediment/) | ✅ Released |
+| Opensource | [`opensource-skill-to-github`](../opensource-skill-to-github/) | ✅ Released |
+
+All suite members are released and installable. Descriptions live in the
+suite README's [Stages table](https://github.com/Songhonglei/build-better-skills#stages);
+per-skill versions live in each skill's `CHANGELOG.md`.
 
 Two complementary tools share the **Audit** stage:
 
@@ -141,10 +153,6 @@ Two complementary tools share the **Audit** stage:
 - **`skill-deep-audit`** (this tool) — heavyweight & quantitative; a full
   dryRun-level exam that grades the skill on a 120-point scale. Best as the
   pre-ship final check.
-
-Only `glic-check` and `skill-deep-audit` are installable today. The other
-entries are roadmap placeholders — they will appear in the suite repo as
-they are open-sourced.
 
 ## Files
 
@@ -165,49 +173,4 @@ skill-deep-audit/
 
 ## Changelog
 
-### v1.1.0 (2026-08-21)
-
-- **Total raised 115 → 120**; pass line unchanged at 90. D3 15→18, D4 21→23.
-- **Four 0-point ERRs** added for *silent* failure modes — they consume no
-  budget and deduct nothing, so adopting this version **cannot lower an
-  existing skill's score**:
-  - `D3-E4` cross-skill references must declare their resolution base
-  - `D3-E5` path derivation must survive relocation
-  - `D3-E6` file reads/writes must handle failure (`except: pass` stays an ERR)
-  - `D4-E6` SKILL.md length control (>600 lines)
-- **`D3-E5` judges by endpoint, not hop count.** Counting `.parent` hops is a
-  *relative* depth measure, so it both over- and under-reports: a nested script
-  reaching its own skill root in 3 hops was flagged (false positive), while a
-  root-level script escaping into a sibling skill in 2 hops was not (missed).
-  Measured across 124 skills / 47 chain hits: 1 false positive removed, 1
-  previously-missed real escape caught, **0 new ERRs**.
-- **New** `scripts/check_path_boundary.py` — stdlib-only, read-only checker
-  covering hop count, nesting depth, literal tail segments, and single-hop
-  cross-line variable relays. Its coverage limits are documented explicitly:
-  a hit is trustworthy, **no hit is not proof of safety**.
-- **New WARNs**: `D3-W4` fixed-hop derivation inside the skill (3 pts, the soft
-  counterpart to D3-E5) and `D4-W6` SKILL.md length 401–600 (2 pts, the soft
-  tier below D4-E6).
-- Command bodies moved from SKILL.md into `references/scan-commands.md`, keeping
-  the body at 385 lines (within its own D4-E6 budget).
-
-### v1.0.0 (2026-06-21)
-
-- Initial open-source release.
-- 7-dimension framework (D1–D7), 115-point scoring, pass line 90 + zero ERR.
-- L1 static (~2 min) + L2 dryRun (~5 min) depth modes.
-- Explicit ERR / WARN severity with deterministic grep patterns and
-  thresholds; "False-Positive General Rules" to stabilize edge cases.
-- Opt-in `--fix` workflow split into auto-fixable (5.1) and human-confirm
-  (5.2) tiers, always backs up the skill folder first, never auto-re-audits.
-- Scorecard template with the 4-element ERR/WARN structure (problem /
-  example / fix / blast radius), full checklist table, and dependency
-  section.
-
-## License
-
-MIT — see [LICENSE](./LICENSE).
-
-## Author
-
-Evan Song · [github.com/Songhonglei](https://github.com/Songhonglei)
+See [CHANGELOG.md](./CHANGELOG.md) for the full version history.

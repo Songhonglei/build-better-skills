@@ -84,23 +84,35 @@ suite — a complete toolchain for the full lifecycle of agent skill development
 
 | Stage | Skill | Status |
 |---|---|---|
-| Creation | `skill-creator` | 🚧 Not yet released |
-| Audit | **`glic-check`** | ✅ v1.0.1 |
-| Audit | **`skill-deep-audit`** | ✅ v1.0.0 |
-| **Audit** | **`skill-release-audit`** | ✅ **v1.0.0** |
-| Release | `skill-release` | 🚧 Not yet released |
-| Testing | `skill-regression` | 🚧 Not yet released |
-| Sediment | `skill-sediment` | 🚧 Not yet released |
+| Creation | [`skill-creator`](https://github.com/anthropics/skills) (upstream) | ✅ Available |
+| Creation | [`skill-build-wizard`](../skill-build-wizard/) | ✅ Released |
+| Install | [`skill-hub-united`](../skill-hub-united/) | ✅ Released |
+| Install | [`skill-hub-query`](../skill-hub-query/) | ✅ Released |
+| Audit | [`glic-check`](../glic-check/) | ✅ Released |
+| Audit | [`skill-deep-audit`](../skill-deep-audit/) | ✅ Released |
+| **Audit** | **[`skill-release-audit`](../skill-release-audit/)** | ✅ **Released** |
+| Release | [`skill-sign`](../skill-sign/) | ✅ Released |
+| Release | [`skill-release-plus`](../skill-release-plus/) | ✅ Released |
+| Documentation | [`skill-introduction`](../skill-introduction/) | ✅ Released |
+| Testing | [`skill-regression`](../skill-regression/) | ✅ Released |
+| Sediment | [`skill-sediment`](../skill-sediment/) | ✅ Released |
+| Opensource | [`opensource-skill-to-github`](../opensource-skill-to-github/) | ✅ Released |
+
+All suite members are released and installable. Descriptions live in the
+suite README's [Stages table](https://github.com/Songhonglei/build-better-skills#stages);
+per-skill versions live in each skill's `CHANGELOG.md`.
 
 Three Audit-stage tools are **complementary**:
 - `glic-check` = lightweight cognitive UGLIC review (LLM-based, tight edit loops)
-- `skill-deep-audit` = heavyweight cognitive scorecard (115-point, mid-cycle)
+- `skill-deep-audit` = heavyweight cognitive scorecard (120-point, mid-cycle)
 - `skill-release-audit` = mechanical static gate (no LLM, last automated gate before publishing)
 
-## Known Issues (v1.0.0)
+## Known Issues (historical — v1.0.0 era)
 
-Found by running the auditor on itself. All are non-blocking (0 ERR across
-all 5 targets). Will be addressed in v1.0.1+:
+Found by running the auditor on itself in v1.0.0. The env-var-related items
+(`PyYAML undeclared`, `SKILL_AUDIT_LANG undeclared`) and 3 detector bugs were
+resolved by the false-positive governance rework in v1.1.0 — see
+[CHANGELOG.md](./CHANGELOG.md). The remaining items are kept for reference:
 
 - **Module 1 leftover-marker false positive**: scans table cells that start
   with `1.` (e.g. `| 1. Syntax & logic |`) and flags them as TODO/FIXME-style
@@ -120,38 +132,4 @@ all 5 targets). Will be addressed in v1.0.1+:
 
 ## Changelog
 
-### v1.0.1 (2026-06-21)
-
-Documentation-only patch — reclassified within the build-better-skills suite.
-
-- **Stage reclassification**: moved from Release/Audit → **Audit** stage,
-  joining `glic-check` and `skill-deep-audit` as the three complementary
-  Audit-stage tools (cognitive lightweight / cognitive heavyweight /
-  mechanical gate). The Release stage is now reserved for `skill-release`
-  (packaging + publishing tool, coming soon)
-- **Stages table**: added `skill-deep-audit` row (was missing in v1.0.0)
-- **Complementary workflow**: now documents the 3-tool workflow
-  (`glic-check` → `skill-deep-audit` → `skill-release-audit`)
-- No code changes — all 6 modules, 5 profiles, and bilingual reporting
-  remain identical to v1.0.0
-
-### v1.0.0 (2026-06-21)
-
-Initial open-source release. Forked from internal v1.2.0 (stable, in production
-use). Highlights:
-
-- 6 modular checks (`scripts/check_*.py`) — all run in parallel
-- 5 registry profiles (`profiles/*.json`) — clawhub / anthropic / github / skillhub / generic
-- Bilingual reporting (`scripts/i18n.py`) — zh / en, auto-detects locale
-- Frontmatter fallback parser handles inline JSON without PyYAML dep
-- Zero-network default; `--auto-install` opt-in for Python deps
-- `--target` tunes checks per registry, never publishes
-- Comprehensive `references/` docs (hub-specs / dep-patterns / safe-paths)
-
-## License
-
-MIT — see [LICENSE](./LICENSE).
-
-## Author
-
-Evan Song · [github.com/Songhonglei](https://github.com/Songhonglei)
+See [CHANGELOG.md](./CHANGELOG.md) for the full version history.

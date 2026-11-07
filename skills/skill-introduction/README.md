@@ -40,6 +40,4 @@ Evan Song · [github.com/Songhonglei](https://github.com/Songhonglei)
 
 ## Changelog
 
-### v1.0.0 (2026-06-22)
-
-- Initial release
+See [CHANGELOG.md](./CHANGELOG.md) for the full version history.

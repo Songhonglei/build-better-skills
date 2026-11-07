@@ -65,9 +65,4 @@ Evan Song · [github.com/Songhonglei](https://github.com/Songhonglei)
 
 ## Changelog
 
-### v1.0.0 (2026-06-22)
-
-- Initial open-source release
-- Forked from internal `skill-creator-plus`, removed internal-only dependencies
-- Stage 1 simplified: 1 automated check (git) + 2 platform-agnostic recommendations
-- Stage 4 reordered: regression → **glic-check** (replaces internal `skill-healthcheck`) → release-audit → cross-env → release-plus
+See [CHANGELOG.md](./CHANGELOG.md) for the full version history.
