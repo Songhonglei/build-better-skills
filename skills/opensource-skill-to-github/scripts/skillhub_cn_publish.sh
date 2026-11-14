@@ -115,7 +115,7 @@ while IFS= read -r f; do
   case "$f" in
     .git/*|node_modules/*|output/*|tmp/*|tests/*|assets/*.png|assets/*.jpg|assets/*.jpeg|assets/*.webp) continue ;;   # 目录/大二进制/测试产物/预览图
     LICENSE|NOTICE|COPYING|.gitignore|.gitattributes|sign.key|.osg-exclude) continue ;;  # 平台白名单拒收/本地配置
-    *.tar.gz|*.tgz|*.zip|*.bin|*.dat|*.DS_Store|*.pyc|*.pyo|*/__pycache__/*) continue ;;
+    *.tar.gz|*.tgz|*.zip|*.bin|*.dat|*.DS_Store|*.pyc|*.pyo|*.command|*/__pycache__/*) continue ;;  # .command: skillhub.cn 白名单拒收（macOS 双击启动器，2026-11-14 实测）
     *) FILES+=("$f") ;;
   esac
 done < <(find . -type f 2>/dev/null | sort)
@@ -144,7 +144,7 @@ else
   echo "" >&2
   echo "❌ Publish 失败，原始响应见上。常见原因：" >&2
   echo "   - displayName 不能为空（本脚本已自动提取，若仍报请检查 SKILL.md 一级标题）" >&2
-  echo "   - slug 格式（须 ^[a-z0-9][a-z0-9-]*[a-z0-9]$）" >&2
+  echo "   - slug 格式（须 ^[a-z0-9][a-z0-9-]*[a-z0-9]\$）" >&2  # 转义 \$：bash 3.2 + set -u 下 `$）` 会被当成变量名
   echo "   - token 失效 / 实名认证未完成" >&2
   exit 9
 fi
