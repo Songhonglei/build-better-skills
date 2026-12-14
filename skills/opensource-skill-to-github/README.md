@@ -67,7 +67,7 @@ bash scripts/clawhub_publish.sh <fork-path>
 
 ## Usage
 
-Full step-by-step guidance is in [SKILL.md](./SKILL.md). The complete vendor-neutral
+Start with [SKILL.md](./SKILL.md) and follow the [relevant steps](./workflow-details.md). The complete vendor-neutral
 methodology (decision framework, 11-rule strip checklist, token hygiene, UGLIC review,
 anti-patterns) is in [references/opensource_playbook.md](./references/opensource_playbook.md).
 
