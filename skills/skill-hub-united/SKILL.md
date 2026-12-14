@@ -1,19 +1,7 @@
 ---
 name: skill-hub-united
-description: >
-  Install skills from multiple skill hubs with one tool: clawhub.ai
-  (default), skillhub.cn (SkillHub, China-optimized), skills.sh (npx
-  skills, GitHub-based), the official anthropics/skills repo, and your
-  own self-hosted "custom" hub. Routes to the right source based on how
-  the user phrases the request, handles name collisions
-  (rename/overwrite/abort), Anthropic source-available license gating,
-  multi-skill repos, and path-traversal-safe extraction. Use when the
-  user says "install skill X", "add skill X", "download skill X", "get X
-  from clawhub", "get X from skillhub.cn", "use skills.sh to install X",
-  "install the claude/anthropic X skill", or "install X from my hub".
-  Also triggers in Chinese: "安装skill xxx"、"装一下xxx"、"下载skill xxx"、
-  "从 clawhub 装 xxx"、"从 skillhub.cn 装 xxx"、"用 skills.sh 装 xxx"、
-  "装 claude 的 xxx"、"从我的 hub 装 xxx"。
+description: >-
+  Use when installing a skill from ClawHub, skillhub.cn, skills.sh, anthropics/skills or a configured custom hub. Respect the requested source.
 version: 1.0.7
 ---
 
@@ -27,6 +15,10 @@ user phrases the request.
 - **Author**: Evan Song · [github.com/Songhonglei](https://github.com/Songhonglei)
 - **Repository**: https://github.com/Songhonglei/build-better-skills
 - **Part of**: [`build-better-skills`](https://github.com/Songhonglei/build-better-skills) suite — see [Stages](https://github.com/Songhonglei/build-better-skills#stages) for the lifecycle map.
+
+## Dependencies
+
+The installer uses Python 3. Use Git for the GitHub source and Node.js with npx for CLI-based sources. Check any authentication or license requirements for the selected hub before installing.
 
 ## Sources
 

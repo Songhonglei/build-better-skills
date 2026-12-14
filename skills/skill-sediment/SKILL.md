@@ -1,15 +1,7 @@
 ---
 name: skill-sediment
-description: >
-  Install and operate the OpenClaw skill-sediment plugin extension (turns successful
-  conversations into auto-generated SKILL.md files, then promotes them to skills/).
-  Covers: install (with interactive agent selection), heal (self-repair: detect and fix
-  whitelist/file loss, supplement missing validAgentId, auto-restart gateway), doctor
-  (diagnostics), recover (restore after pod restart), status (sediment pool stats),
-  config (current state), uninstall. Triggers on: sediment / auto-skill-sediment /
-  install/port/clone sediment / sediment not working / sediment pool / uninstall
-  sediment. Note: unrelated to the same-named Rust semantic-memory MCP (store/recall);
-  does not cover OpenClaw installation itself nor publishing to Skill Hubs.
+description: >-
+  Use when installing, diagnosing or maintaining the OpenClaw skill-sediment plugin, including recovery and promotion of generated skills.
 ---
 
 > - **Author**: Evan Song <Songhonglei@users.noreply.github.com>

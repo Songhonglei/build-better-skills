@@ -3,21 +3,8 @@ name: skill-release-audit
 version: 1.2.0
 python_optional: [yaml]
 metadata: {"openclaw": {"requires": {"env": ["SKILL_AUDIT_LANG"]}}}
-description: >
-  Pre-publish quality and safety auditor for AI agent skills (SKILL.md +
-  scripts/ + references/ format used by Claude Code, Cursor, OpenAI Codex,
-  GitHub Copilot, OpenClaw, ClawHub, and compatible SkillHub registries).
-  Six static-check modules (no LLM, no network by default): (1) syntax and
-  logic correctness, (2) feature completeness, (3) edge-case and error
-  handling, (4) data safety (detects files written inside the skill dir that
-  would be lost on update), (5) dependency declaration vs code, (6) SKILL.md
-  documentation standards. Per-registry rule profiles via `--target`. Pure
-  reporter — never edits your files, never publishes. Use when publishing
-  a skill, modifying an existing skill, or diagnosing why a skill behaves
-  unexpectedly — run it as the last machine-checkable gate before release.
-  Trigger phrases: "skill release audit", "audit before publishing",
-  "pre-release check", "release gate", "skill safety check",
-  "发版前检查", "skill 发布检查", "审查这个 skill 能不能发版".
+description: >-
+  Use when auditing an agent skill for release quality, safety, dependencies and packaging, or rechecking findings against a target registry profile.
 ---
 
 # skill-release-audit
